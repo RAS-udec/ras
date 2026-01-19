@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin | RAS UdeC</title>
+    <link rel="icon" href="./public/img/Logo_con_tipograf¡as_blanco (1).png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #f4f7f6; }
+        .admin-nav { background: #003366; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .admin-nav a { color: white; text-decoration: none; font-weight: bold; }
+        .admin-container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .panel-header { margin-bottom: 30px; border-bottom: 2px solid #FFC72C; padding-bottom: 10px; }
+        .delete-btn { background: #ff4444; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        .delete-btn:hover { background: #cc0000; }
+        /* Ajuste para que se vea bien la lista en el admin */
+        .admin-list-view { display: grid; gap: 15px; margin-top: 30px; }
+        .admin-item { background: white; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="admin-nav">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <i class="fas fa-tools" style="color:#FFC72C;"></i>
+            <span style="color:white; font-size:1.2rem; font-weight:bold;">RAS Admin Panel</span>
+        </div>
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Volver a la Web</a>
+    </nav>
+
+    <div class="admin-container">
+        
+        <div class="panel-header">
+            <h1>Gestor de Eventos</h1>
+            <p>Agrega nuevos eventos a la agenda. Los cambios se guardan en este navegador.</p>
+        </div>
+
+        <div class="admin-panel">
+            <h3><i class="fas fa-plus-circle"></i> Nuevo Evento</h3>
+            <form id="evento-form">
+                <div class="form-group">
+                    <input type="text" id="nombre" placeholder="Nombre del Evento" required>
+                    <input type="text" id="lugar" placeholder="Lugar" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="fecha" required>
+                    <input type="time" id="hora" required>
+                </div>
+                <textarea id="descripcion" placeholder="Descripción breve..." required></textarea>
+                <input type="url" id="link" placeholder="Link al formulario (https://...)" required>
+                
+                <button type="submit" class="btn-main" style="width:100%;">Publicar Evento</button>
+            </form>
+        </div>
+
+        <div style="margin-top: 50px;">
+            <h3>Eventos Activos</h3>
+            <div id="admin-event-list" class="admin-list-view">
+                </div>
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

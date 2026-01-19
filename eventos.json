@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "nombre": "Taller de Soldadura",
+        "descripcion": "Aprende las bases de la soldadura de placas PCB para robótica.",
+        "fecha": "2026-05-10",
+        "hora": "15:30",
+        "lugar": "Laboratorio de Redes",
+        "link": "https://forms.gle/ejemplo1"
+    },
+    {
+        "id": 2,
+        "nombre": "Charla: Ética en IA",
+        "descripcion": "Discusión sobre el impacto de la automatización en la sociedad.",
+        "fecha": "2026-06-20",
+        "hora": "11:00",
+        "lugar": "Auditorio Salvador Gálvez",
+        "link": "https://forms.gle/ejemplo2"
+    }
+]
