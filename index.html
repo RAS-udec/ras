@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IEEE RAS UdeC | Robótica y Automatización</title>
-    
+
     <link rel="icon" href="./public/img/Logo_con_tipograf¡as_blanco (1).png" type="image/png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
+
 <body>
 
     <nav id="navbar">
@@ -23,7 +27,8 @@
             <li><a href="#tecnologias">Tech</a></li>
             <li><a href="#roadmap">Hitos</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
-            <li><a href="#agenda">Agenda</a></li> <li><a href="#directiva">Equipo</a></li>
+            <li><a href="#agenda">Agenda</a></li>
+            <li><a href="#directiva">Equipo</a></li>
             <li><a href="#colabora">Colabora</a></li>
         </ul>
     </nav>
@@ -37,7 +42,8 @@
             <div class="separator"></div>
             <div class="hero-btns">
                 <a href="#proyectos" class="btn-main">Nuestros Proyectos</a>
-                <a href="https://forms.gle/MUFo5a3d515MyKnT7" target="_blank" class="btn-sub"><i class="fas fa-user-plus"></i> Sé miembro RAS</a>
+                <a href="https://forms.gle/XJ1Du9q2RwyFpg4B9" target="_blank" class="btn-sub"><i
+                        class="fas fa-user-plus"></i> Sé miembro RAS</a>
             </div>
         </div>
     </header>
@@ -77,37 +83,8 @@
     <section id="roadmap" class="roadmap-section">
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Roadmap 2026</h2>
-            <div class="timeline">
-                <div class="timeline-item left" data-aos="fade-right">
-                    <div class="content">
-                        <h3>Marzo</h3>
-                        <p>Bienvenida de nuevos miembros, inducción IEEE y inicio de inscripciones.</p>
-                    </div>
-                </div>
-                <div class="timeline-item right" data-aos="fade-left">
-                    <div class="content">
-                        <h3>Mayo</h3>
-                        <p>Ciclo de talleres: Electrónica básica, Soldadura y Programación en Python.</p>
-                    </div>
-                </div>
-                <div class="timeline-item left" data-aos="fade-right">
-                    <div class="content">
-                        <h3>Agosto</h3>
-                        <p>Preparación intensiva de robots y prototipos para competencias nacionales.</p>
-                    </div>
-                </div>
-                <div class="timeline-item right" data-aos="fade-left">
-                    <div class="content">
-                        <h3>Noviembre</h3>
-                        <p><strong>Biobio AI Summit</strong>: Organización del evento de IA más grande del sur.</p>
-                    </div>
-                </div>
-                <div class="timeline-item left" data-aos="fade-right">
-                    <div class="content">
-                        <h3>Diciembre</h3>
-                        <p>Cierre de año, presentación de proyectos finales y cambio de mando.</p>
-                    </div>
-                </div>
+            <div id="roadmap-container" class="timeline">
+                <!-- Se carga dinámicamente desde roadmap.json y localStorage -->
             </div>
         </div>
     </section>
@@ -115,15 +92,15 @@
     <section id="galeria" class="gallery-section">
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Robots en Acción</h2>
-            <p class="section-subtitle">Ingeniería en movimiento</p>
             <div class="video-grid">
                 <div class="video-card" data-aos="zoom-in">
                     <div class="video-overlay">
                         <i class="fas fa-play-circle"></i>
                         <h4>Velocistas</h4>
                     </div>
+                    <video src="./public/Videos/Velocista.MP4" autoplay muted loop playsinline></video>
                 </div>
-                <div class="video-card" data-aos="zoom-in" data-aos-delay="100">
+                <!-- <div class="video-card" data-aos="zoom-in" data-aos-delay="100">
                     <div class="video-overlay">
                         <i class="fas fa-play-circle"></i>
                         <h4>Brazo Robótico</h4>
@@ -134,7 +111,7 @@
                         <i class="fas fa-play-circle"></i>
                         <h4>Competencia Sumo</h4>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
@@ -145,18 +122,19 @@
             <div class="projects-grid">
                 <div class="project-card featured" data-aos="fade-up">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80" alt="Biobio AI Summit">
+                        <img src="./public/img/Summit.png" alt="Biobio AI Summit">
                     </div>
                     <div class="project-content">
                         <div class="badge">Evento Destacado</div>
                         <h3>Biobio AI Summit</h3>
-                        <p>Participación y organización en el encuentro líder de Inteligencia Artificial de la región.</p>
+                        <p>Participación y organización en ciclo de charlas y talleres para estudiantes de la región +.
+                        </p>
                     </div>
                 </div>
 
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1561144443-f5403061f302?auto=format&fit=crop&q=80" alt="Robot Velocista">
+                        <img src="./public/img/Velocista.jpg" alt="Robot Velocista">
                     </div>
                     <div class="project-content">
                         <h3>Robots Velocistas</h3>
@@ -166,11 +144,11 @@
 
                 <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="project-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80" alt="Automatización">
+                        <img src="./public/img/Baxter.jpg" alt="Automatización">
                     </div>
                     <div class="project-content">
-                        <h3>Sistemas Industriales</h3>
-                        <p>Implementación de controladores lógicos (PLC) y protocolos de comunicación.</p>
+                        <h3>Robots Autónomos</h3>
+                        <p>Programación de turtlebots y baxter.</p>
                     </div>
                 </div>
             </div>
@@ -187,41 +165,51 @@
     <section id="directiva" class="team-section">
         <div class="container">
             <h2 class="section-title" data-aos="fade-up">Mesa Directiva</h2>
-            
+
             <div class="team-grid">
                 <div class="member-card" data-aos="zoom-in">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=Presidente" alt="Presidente"></div>
-                    <h3>Presidente</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Cristian Saavedra.jpg" alt="Presidente">
+                    </div>
+                    <h3>Presidente</h3>
+                    <p>Cristian Saavedra</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
-                
+
                 <div class="member-card" data-aos="zoom-in" data-aos-delay="50">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=Vice" alt="Vicepresidente"></div>
-                    <h3>Vicepresidente</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Gonzalo Quilodran.jpg" alt="Vicepresidente">
+                    </div>
+                    <h3>Vicepresidente</h3>
+                    <p>Gonzalo Quilodrán</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
-                
+
                 <div class="member-card" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=Secretario" alt="Secretario"></div>
-                    <h3>Secretario</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Javiera Paris.jpg" alt="Secretario"></div>
+                    <h3>Secretario</h3>
+                    <p>Javiera Paris</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
 
                 <div class="member-card" data-aos="zoom-in" data-aos-delay="150">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=Tesorero" alt="Tesorero"></div>
-                    <h3>Tesorero</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Alvaro Novoa.jpg" alt="Tesorero"></div>
+                    <h3>Tesorero</h3>
+                    <p>Álvaro Novoa</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
 
                 <div class="member-card" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=Web" alt="Webmaster"></div>
-                    <h3>Webmaster</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Valentina Serón.jpg" alt="Webmaster">
+                    </div>
+                    <h3>Webmaster</h3>
+                    <p>Valentina Serón</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
 
                 <div class="member-card" data-aos="zoom-in" data-aos-delay="250">
-                    <div class="profile-frame"><img src="https://placehold.co/300x300/003366/FFF?text=IEEE" alt="Delegado IEEE"></div>
-                    <h3>Delegado IEEE</h3><p>Nombre Apellido</p>
+                    <div class="profile-frame"><img src="./public/miembros/Renato Veloso.jpg" alt="Delegado IEEE">
+                    </div>
+                    <h3>Delegado IEEE</h3>
+                    <p>Renato Veloso</p>
                     <div class="member-social"><a href="#"><i class="fab fa-linkedin"></i></a></div>
                 </div>
             </div>
@@ -230,17 +218,22 @@
 
     <section id="advisor" class="advisor-section">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Faculty Advisor</h2>
+            <h2 class="section-title" data-aos="fade-up">Profesor Advisor</h2>
             <div class="advisor-card" data-aos="fade-up">
                 <div class="advisor-img-frame">
-                    <img src="https://placehold.co/400x400/003366/FFF?text=Profesor" alt="Profesor Advisor">
+                    <img src="public/miembros/Julio Godoy.png" alt="Profesor Advisor">
                 </div>
                 <div class="advisor-info">
-                    <h3>Dr. Nombre del Profesor</h3>
-                    <span class="dept">Departamento de Ingeniería Eléctrica</span>
-                    <p>Guía académico encargado de supervisar los proyectos técnicos y la vinculación del capítulo con la Facultad de Ingeniería y el IEEE a nivel global.</p>
+                    <h3>Profesor Julio Godoy</h3>
+                    <span class="dept">Departamento de Ingeniería Informática</span>
+                    <p style="margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6;">
+                        Ingeniero Civil Informático<br>
+                        MSc en Ciencias de la Computación, Universidad de Concepción<br>
+                        Ph.D. in Computer Science, University of Minnesota
+                    </p>
                     <div class="member-social">
-                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i> Perfil Profesional</a>
+                        <a href="https://www.linkedin.com/in/julio-godoy-del-campo-13a79123" target="_blank"><i
+                                class="fab fa-linkedin"></i> Perfil Profesional</a>
                     </div>
                 </div>
             </div>
@@ -249,14 +242,15 @@
 
     <section id="alianzas" class="sponsors-section">
         <div class="container">
-            <h2 class="section-title" data-aos="fade-up">Nuestros Aliados</h2>
-            <p class="section-subtitle" data-aos="fade-up">Instituciones y empresas que impulsan la robótica junto a nosotros.</p>
-            
+            <h2 class="section-title" data-aos="fade-up">Nuestros Colaboradores</h2>
+            <p class="section-subtitle" data-aos="fade-up">Instituciones que impulsan la robótica junto a
+                nosotros.</p>
+
             <div class="sponsors-grid">
                 <div class="sponsor-item" data-aos="zoom-in">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/IEEE_logo.svg/1200px-IEEE_logo.svg.png" alt="IEEE Chile">
+                    <img src="public/FI.jpg" alt="Facultad de Ingeniera UdeC">
                 </div>
-                <div class="sponsor-item" data-aos="zoom-in" data-aos-delay="100">
+                <!-- <div class="sponsor-item" data-aos="zoom-in" data-aos-delay="100">
                     <img src="https://fi.udec.cl/wp-content/uploads/2021/08/logo-fi-udec.png" alt="FI UdeC">
                 </div>
                 <div class="sponsor-item" data-aos="zoom-in" data-aos-delay="200">
@@ -264,18 +258,19 @@
                 </div>
                 <div class="sponsor-item" data-aos="zoom-in" data-aos-delay="300">
                     <img src="https://placehold.co/200x100/EEE/333?text=Startup" alt="Startup">
-                </div>
+                </div> -->
             </div>
         </div>
     </section>
 
-    <section class="testimonials-section">
+    <!-- <section class="testimonials-section">
         <div class="container">
             <h2 class="section-title white-text" data-aos="fade-up">Voces de RAS</h2>
             <div class="testimonials-grid">
                 <div class="testimonial-card" data-aos="fade-right">
                     <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                    <p>"Ser parte de RAS UdeC me permitió aplicar lo aprendido en clases en robots reales. Gracias a la experiencia en competencias, conseguí mi primera práctica."</p>
+                    <p>"Ser parte de RAS UdeC me permitió aplicar lo aprendido en clases en robots reales. Gracias a la
+                        experiencia en competencias, conseguí mi primera práctica."</p>
                     <div class="author">
                         <img src="https://placehold.co/50x50/FFC72C/003366?text=C" alt="Alumno">
                         <div>
@@ -286,7 +281,8 @@
                 </div>
                 <div class="testimonial-card" data-aos="fade-left">
                     <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                    <p>"El networking que se genera en eventos como el AI Summit es invaluable. Aquí encontré a mis socios para fundar mi startup."</p>
+                    <p>"El networking que se genera en eventos como el AI Summit es invaluable. Aquí encontré a mis
+                        socios para fundar mi startup."</p>
                     <div class="author">
                         <img src="https://placehold.co/50x50/FFC72C/003366?text=J" alt="Alumno">
                         <div>
@@ -297,23 +293,24 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <section class="resources-section" data-aos="fade-up">
         <div class="container">
             <h2 class="section-title">Recursos Abiertos</h2>
             <div class="resources-flex">
-                <a href="https://github.com/tu-usuario" target="_blank" class="resource-btn">
+                <a href="https://github.com/RAS-udec" target="_blank" class="resource-btn">
                     <i class="fab fa-github"></i>
                     <span>GitHub Oficial</span>
                     <small>Códigos de nuestros robots</small>
                 </a>
-                <a href="#" class="resource-btn">
+                <!-- <a href="#" class="resource-btn">
                     <i class="fas fa-book"></i>
                     <span>Wiki RAS</span>
                     <small>Tutoriales y Guias</small>
-                </a>
-                <a href="#" class="resource-btn">
+                </a> -->
+                <a href="https://docs.google.com/document/d/1sM3ljgLi1-lpOAIW_FHEh0WN4vEqb7mds8oA8sKai3Y/edit?usp=sharing"
+                    class="resource-btn">
                     <i class="fas fa-file-alt"></i>
                     <span>Estatutos</span>
                     <small>Reglamento del Capítulo</small>
@@ -326,8 +323,9 @@
         <div class="container" data-aos="zoom-in">
             <div class="collab-content">
                 <h2>¿Quieres colaborar con nosotros?</h2>
-                <p>Buscamos potenciar el desarrollo tecnológico en conjunto con empresas, investigadores y la comunidad. Si tienes una idea o quieres auspiciar nuestros proyectos, ¡Hablemos!</p>
-                <a href="mailto:ras_udec@ieee.org" class="btn-main">Escríbenos para colaborar</a>
+                <p>Buscamos potenciar el desarrollo tecnológico en conjunto con empresas, investigadores y la comunidad.
+                    Si tienes una idea o quieres auspiciar nuestros proyectos, ¡Hablemos!</p>
+                <a href="mailto:ras.udec@gmail.com" class="btn-main">Escríbenos para colaborar</a>
             </div>
         </div>
     </section>
@@ -338,7 +336,7 @@
                 <img src="./public/img/udec_logo.png" alt="UdeC" class="f-logo">
                 <img src="./public/img/footer_logo.jpg" alt="RAS" class="f-logo">
             </div>
-            <p>Email: <strong>ras_udec@ieee.org</strong> | Universidad de Concepción, Chile.</p>
+            <p>Email: <strong>ras.udec@gmail.com</strong> | Universidad de Concepción, Chile.</p>
             <p class="copy">&copy; 2026 IEEE RAS UdeC.</p>
         </div>
     </footer>
@@ -346,4 +344,5 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

@@ -35,36 +35,41 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
    LÓGICA DE BASE DE DATOS (ADMIN Y PUBLIC)
    ========================================== */
 
-const eventsContainer = document.getElementById('eventos-container'); // En index.html
-const adminListContainer = document.getElementById('admin-event-list'); // En admin.html
+const eventsContainer = document.getElementById('eventos-container'); 
+const adminListContainer = document.getElementById('admin-event-list'); 
 const eventForm = document.getElementById('evento-form');
 
-// 1. CARGAR EVENTOS
-async function cargarEventos() {
+const roadmapContainer = document.getElementById('roadmap-container');
+const adminRoadmapContainer = document.getElementById('admin-roadmap-list');
+const roadmapForm = document.getElementById('roadmap-form');
+
+// 1. CARGAR TODO
+async function cargarDatos() {
+    // Eventos
     let eventosJSON = [];
-    
-    // Cargar JSON Base (Solo lectura)
     try {
         const response = await fetch('eventos.json');
         if (response.ok) eventosJSON = await response.json();
-    } catch (e) { console.warn("Sin JSON base"); }
-
-    // Cargar LocalStorage (Editables)
+    } catch (e) { console.warn("Sin JSON base de eventos"); }
     const eventosLocales = JSON.parse(localStorage.getItem('mis_eventos_ras')) || [];
     
-    // Si estamos en index.html, mostramos las tarjetas bonitas
-    if (eventsContainer) {
-        const agendaCompleta = [...eventosJSON, ...eventosLocales];
-        renderizarPublico(agendaCompleta);
-    }
+    // Roadmap
+    let roadmapJSON = [];
+    try {
+        const response = await fetch('roadmap.json');
+        if (response.ok) roadmapJSON = await response.json();
+    } catch (e) { console.warn("Sin JSON base de roadmap"); }
+    const roadmapLocales = JSON.parse(localStorage.getItem('mis_hitos_ras')) || [];
 
-    // Si estamos en admin.html, mostramos lista de gestión
-    if (adminListContainer) {
-        renderizarAdmin(eventosLocales); // Solo permitimos gestionar los locales
-    }
+    // Renderizar según página
+    if (eventsContainer) renderizarPublico( [...eventosJSON, ...eventosLocales] );
+    if (roadmapContainer) renderizarRoadmapPublico( [...roadmapJSON, ...roadmapLocales] );
+    
+    if (adminListContainer) renderizarAdmin(eventosLocales);
+    if (adminRoadmapContainer) renderizarRoadmapAdmin(roadmapLocales);
 }
 
-// 2. RENDERIZAR VISTA PÚBLICA (TARJETAS)
+// 2. RENDERIZAR EVENTOS (PÚBLICO)
 function renderizarPublico(lista) {
     eventsContainer.innerHTML = '';
     if(lista.length === 0) {
@@ -86,11 +91,32 @@ function renderizarPublico(lista) {
     });
 }
 
-// 3. RENDERIZAR VISTA ADMIN (LISTA CON BORRAR)
+// 3. RENDERIZAR ROADMAP (PÚBLICO)
+function renderizarRoadmapPublico(lista) {
+    if (!roadmapContainer) return;
+    roadmapContainer.innerHTML = '';
+    lista.forEach((item, index) => {
+        const side = index % 2 === 0 ? 'left' : 'right';
+        const anim = side === 'left' ? 'fade-right' : 'fade-left';
+        
+        const div = document.createElement('div');
+        div.className = `timeline-item ${side}`;
+        div.setAttribute('data-aos', anim);
+        div.innerHTML = `
+            <div class="content">
+                <h3>${item.mes}</h3>
+                <p>${item.descripcion}</p>
+            </div>
+        `;
+        roadmapContainer.appendChild(div);
+    });
+}
+
+// 4. RENDERIZAR ADMIN
 function renderizarAdmin(lista) {
     adminListContainer.innerHTML = '';
     if(lista.length === 0) {
-        adminListContainer.innerHTML = '<p>No has creado eventos personalizados aún.</p>';
+        adminListContainer.innerHTML = '<p>No hay eventos locales.</p>';
         return;
     }
     lista.forEach((evento, index) => {
@@ -101,17 +127,37 @@ function renderizarAdmin(lista) {
                 <strong>${evento.nombre}</strong> <br>
                 <small>${evento.fecha} - ${evento.lugar}</small>
             </div>
-            <button onclick="borrarEvento(${index})" class="delete-btn"><i class="fas fa-trash"></i> Borrar</button>
+            <button onclick="borrarEvento(${index})" class="delete-btn"><i class="fas fa-trash"></i></button>
         `;
         adminListContainer.appendChild(item);
     });
 }
 
-// 4. GUARDAR NUEVO EVENTO
+function renderizarRoadmapAdmin(lista) {
+    adminRoadmapContainer.innerHTML = '';
+    if(lista.length === 0) {
+        adminRoadmapContainer.innerHTML = '<p>No hay hitos locales.</p>';
+        return;
+    }
+    lista.forEach((hito, index) => {
+        const item = document.createElement('div');
+        item.className = 'admin-item';
+        item.innerHTML = `
+            <div>
+                <strong>${hito.mes}</strong> <br>
+                <small>${hito.descripcion.substring(0, 50)}...</small>
+            </div>
+            <button onclick="borrarHito(${index})" class="delete-btn"><i class="fas fa-trash"></i></button>
+        `;
+        adminRoadmapContainer.appendChild(item);
+    });
+}
+
+// 5. GUARDAR DATOS
 if(eventForm) {
     eventForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nuevoEvento = {
+        const nuevo = {
             id: Date.now(),
             nombre: document.getElementById('nombre').value,
             lugar: document.getElementById('lugar').value,
@@ -120,25 +166,75 @@ if(eventForm) {
             descripcion: document.getElementById('descripcion').value,
             link: document.getElementById('link').value
         };
-
         const eventos = JSON.parse(localStorage.getItem('mis_eventos_ras')) || [];
-        eventos.push(nuevoEvento);
+        eventos.push(nuevo);
         localStorage.setItem('mis_eventos_ras', JSON.stringify(eventos));
-
-        alert('Evento guardado con éxito');
         eventForm.reset();
-        cargarEventos(); // Refrescar la lista de abajo
+        cargarDatos();
     });
 }
 
-// 5. FUNCIÓN BORRAR (Global para que el HTML la vea)
+if(roadmapForm) {
+    roadmapForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nuevo = {
+            id: Date.now(),
+            mes: document.getElementById('roadmap-mes').value,
+            descripcion: document.getElementById('roadmap-descripcion').value
+        };
+        const roadmap = JSON.parse(localStorage.getItem('mis_hitos_ras')) || [];
+        roadmap.push(nuevo);
+        localStorage.setItem('mis_hitos_ras', JSON.stringify(roadmap));
+        roadmapForm.reset();
+        cargarDatos();
+    });
+}
+
+// 6. BORRAR
 window.borrarEvento = function(index) {
-    if(confirm('¿Seguro que quieres eliminar este evento?')) {
-        const eventos = JSON.parse(localStorage.getItem('mis_eventos_ras')) || [];
-        eventos.splice(index, 1); // Quitar el elemento
-        localStorage.setItem('mis_eventos_ras', JSON.stringify(eventos)); // Guardar cambios
-        cargarEventos(); // Repintar
-    }
+    const eventos = JSON.parse(localStorage.getItem('mis_eventos_ras')) || [];
+    eventos.splice(index, 1);
+    localStorage.setItem('mis_eventos_ras', JSON.stringify(eventos));
+    cargarDatos();
 };
 
-document.addEventListener('DOMContentLoaded', cargarEventos);
+window.borrarHito = function(index) {
+    const roadmap = JSON.parse(localStorage.getItem('mis_hitos_ras')) || [];
+    roadmap.splice(index, 1);
+    localStorage.setItem('mis_hitos_ras', JSON.stringify(roadmap));
+    cargarDatos();
+};
+
+// 7. EXPORTAR PARA GITHUB PAGES
+// (Descarga el JSON combinado para que el equipo lo suba al repo)
+async function obtenerJSONCombinado(urlBase, storageKey) {
+    let base = [];
+    try {
+        const res = await fetch(urlBase);
+        if (res.ok) base = await res.json();
+    } catch (e) {}
+    const locales = JSON.parse(localStorage.getItem(storageKey)) || [];
+    return JSON.stringify([...base, ...locales], null, 4);
+}
+
+function descargarArchivo(contenido, nombre) {
+    const blob = new Blob([contenido], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+window.exportarEventos = async () => {
+    const json = await obtenerJSONCombinado('eventos.json', 'mis_eventos_ras');
+    descargarArchivo(json, 'eventos.json');
+};
+
+window.exportarRoadmap = async () => {
+    const json = await obtenerJSONCombinado('roadmap.json', 'mis_hitos_ras');
+    descargarArchivo(json, 'roadmap.json');
+};
+
+document.addEventListener('DOMContentLoaded', cargarDatos);

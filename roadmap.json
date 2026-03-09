@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "mes": "Marzo",
+        "descripcion": "Bienvenida de nuevos miembros IEEE RAS."
+    },
+    {
+        "id": 2,
+        "mes": "Abril",
+        "descripcion": "Talleres de introducción a python y arduino."
+    },
+    {
+        "id": 3,
+        "mes": "Mayo",
+        "descripcion": "Llamado para miembros de selección competitiva."
+    }
+]
