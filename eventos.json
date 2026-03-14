@@ -1,1 +1,11 @@
-[]
+[
+    {
+        "id": 1773418713771,
+        "nombre": "Taller Introducción Python",
+        "lugar": "TM3-9",
+        "fecha": "2026-03-18",
+        "hora": "12:00",
+        "descripcion": "¡Hola a todos! Estamos muy emocionados de darles la bienvenida a la comunidad. Para empezar a trabajar juntos y entregarles herramientas útiles, organizamos un Taller Introductorio de Python. Está pensado especialmente para quienes quieren aprender a programar desde cero, una habilidad fundamental para el desarrollo de proyectos tecnológicos.\n💻 Requisitos: Solo necesitas traer tu computador. No requieres experiencia previa, ¡nosotros te enseñamos lo básico!",
+        "link": "https://forms.gle/RCDh35EvueXRQKJH6"
+    }
+]
